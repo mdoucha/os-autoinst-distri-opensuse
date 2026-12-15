@@ -123,7 +123,7 @@ sub log_versions {
     upload_logs($rpm_qa_log, failok => 1);
 
     if (get_var('LTP_COMMAND_FILE') || get_var('LIBC_LIVEPATCH')) {
-        script_run("$run_cmd " . get_ltproot . "/ver_linux > $ver_linux_log 2>&1");
+        cmd_run("time $run_cmd " . get_ltproot . "/ver_linux > $ver_linux_log 2>&1");
         upload_logs($ver_linux_log, failok => 1);
     }
 
