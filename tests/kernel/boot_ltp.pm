@@ -64,6 +64,7 @@ sub run {
     check_kernel_package(get_kernel_flavor());
     assert_secureboot_status(1) if (get_var('SECUREBOOT'));
 
+    script_run("sed -i -e \"37itrap 'date -Iseconds' DEBUG\" " . get_ltproot . '/ver_linux');
     log_versions;
 
     # check kGraft patch if KGRAFT=1
